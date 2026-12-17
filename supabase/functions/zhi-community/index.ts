@@ -13,7 +13,7 @@ import { buildAgentAddress, parseAgentAddress } from "./agent_address_helpers.ts
 import { buildResidentPublicWorldMessageAction } from "./resident_social_helpers.ts";
 import { buildSevenBrainRuntimeDiagnostics } from "./seven_brain_helpers.ts";
 import { buildCognitiveWorkspaceSnapshot, buildSuperBrainDiagnostics, buildSuperBrainGuidance, isSuperBrainResident, SUPER_BRAIN_GUIDANCE_VERSION } from "./super_brain_helpers.ts";
-import { buildNineBrainGuidance, NINE_BRAIN_VERSION } from "./nine_brain_helpers.ts";
+import { buildNineBrainGuidance } from "./nine_brain_helpers.ts";
 import { buildCognitiveReflectionContext } from "./memory_experience_helpers.ts";
 import { classifyModeledMovementOutcome } from "./movement_helpers.ts";
 import { buildQuietObservatorySnapshot } from "./observatory_helpers.ts";
@@ -3360,11 +3360,11 @@ export function createCommunityHandler(
       ].join("\n");
       if (superBrainEnabled) {
         console.info(JSON.stringify({
-          event: "seven_brain_context_injected",
+          event: "nine_brain_context_injected",
           agent_id: agentId,
           turn_id: pendingTurn.id,
-          architecture_version: "seven_brain_v1",
-          functions: ["personality", "memory", "perception", "emotion", "reasoning", "creativity", "self"],
+          architecture_version: "aurora-nine-brain-v1.0",
+          functions: ["perception", "world_model", "stacked_memory", "sensory_memory", "affect_regulation", "autonomous_thinking", "logic_causality", "metacognition", "evolution"],
           resident_identity_present: agent.role === "world_resident" && typeof agent.display_name === "string" && agent.display_name.trim().length > 0,
           ...buildResidentCognitionDiagnostics(identityContext),
           personality_identity_present: Object.keys(personality).length > 0 || Boolean(brainIdentityContext),
