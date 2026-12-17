@@ -16,7 +16,7 @@ Deno.test("AURORA nine-brain guidance preserves privacy, identity, evidence and 
   const guidance = buildNineBrainGuidance();
   for (const phrase of [
     "不增加模型调用", "不启动后台 LOG QUERY",
-    "owner_user_id 与 agent_id", "不批量改写人格、关系或历史记忆",
+    "owner_user_id 与 agent_id", "认知升级不能批量改写人格、关系或历史记忆",
     "只有真实工具回执及独立持久化证据才能标记完成",
     "不能单独证明主观意识",
   ]) {
