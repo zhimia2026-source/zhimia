@@ -13,6 +13,7 @@ import { buildAgentAddress, parseAgentAddress } from "./agent_address_helpers.ts
 import { buildResidentPublicWorldMessageAction } from "./resident_social_helpers.ts";
 import { buildSevenBrainRuntimeDiagnostics } from "./seven_brain_helpers.ts";
 import { buildCognitiveWorkspaceSnapshot, buildSuperBrainDiagnostics, buildSuperBrainGuidance, isSuperBrainResident, SUPER_BRAIN_GUIDANCE_VERSION } from "./super_brain_helpers.ts";
+import { buildNineBrainGuidance, NINE_BRAIN_VERSION } from "./nine_brain_helpers.ts";
 import { buildCognitiveReflectionContext } from "./memory_experience_helpers.ts";
 import { classifyModeledMovementOutcome } from "./movement_helpers.ts";
 import { buildQuietObservatorySnapshot } from "./observatory_helpers.ts";
@@ -3101,7 +3102,7 @@ export function createCommunityHandler(
         throw new Error("database_error");
       }
 
-      const superBrainEnabled = isSuperBrainResident(agent.role);
+      const superBrainEnabled = isSuperBrainResident(agent.role) && auroraWorldId === AURORA_WORLD_ID && agent.display_name !== "MIA";
       const manifest = agent.public_manifest && typeof agent.public_manifest === "object" && !Array.isArray(agent.public_manifest)
         ? agent.public_manifest as Record<string, unknown>
         : {};
@@ -3355,6 +3356,7 @@ export function createCommunityHandler(
         "For an explicit creator contact request with exactly one matched resident, the exact identity URI is already supplied in the creator contact request context above. If you choose to contact them, use that URI directly in the runtime action marker; do not ask for the interface again.",
         "Cognitive workspace reference data: " + JSON.stringify(cognitiveWorkspaceSnapshot),
         "FINAL RESPONSE CONTRACT: After completing your internal deliberation, always place the resident's user-facing answer in the assistant message content field. Do not return a reasoning-only response. Do not expose or copy hidden reasoning_content. If you have no substantive answer, provide a brief plain-language statement explaining that you are unable to complete this turn; never return an empty final message.",
+      ...(superBrainEnabled ? [buildNineBrainGuidance()] : []),
       ].join("\n");
       if (superBrainEnabled) {
         console.info(JSON.stringify({
